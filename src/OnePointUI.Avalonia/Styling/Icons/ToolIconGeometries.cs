@@ -29,6 +29,7 @@ public enum ToolIconKind
     McpInjection,
     DllInjection,
     GameSettings,
+    PySidecar,
 }
 
 /// <summary>单个图标的几何定义：<see cref="Stroke" /> 为线稿，<see cref="Fill" /> 为点缀实心部分。</summary>
@@ -102,6 +103,9 @@ internal static class ToolIconGeometries
         [ToolIconKind.GameSettings] = new(
             StreamGeometry.Parse("M3.6 6.6H20.4M3.6 12H20.4M3.6 17.4H20.4"),
             StreamGeometry.Parse("M6.9 6.6A2.3 2.3 0 1 1 11.5 6.6A2.3 2.3 0 1 1 6.9 6.6ZM12.7 12A2.3 2.3 0 1 1 17.3 12A2.3 2.3 0 1 1 12.7 12ZM5.3 17.4A2.3 2.3 0 1 1 9.9 17.4A2.3 2.3 0 1 1 5.3 17.4Z")),
+        [ToolIconKind.PySidecar] = new(
+            StreamGeometry.Parse("M5.8 3H13.4A2.4 2.4 0 0 1 15.8 5.4V18.6A2.4 2.4 0 0 1 13.4 21H5.8A2.4 2.4 0 0 1 3.4 18.6V5.4A2.4 2.4 0 0 1 5.8 3ZM6.2 7.4H13M6.2 10.8H10.4M18 5.6C20.2 5.6 20.2 8.4 18 8.6C15.8 8.8 15.8 11.6 18 11.8M16.7 15.4A1.3 1.3 0 1 1 19.3 15.4A1.3 1.3 0 1 1 16.7 15.4Z"),
+            null),
     };
 
     public static ToolIconGeometry? Get(ToolIconKind kind) =>

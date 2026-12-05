@@ -13,6 +13,10 @@ public partial class DialogBorder : UserControl
     {
         InitializeComponent();
 
-        ContentBorder.Child = new DialogContent(info);
+        DialogContent = new DialogContent(info);
+        ContentBorder.Child = DialogContent;
     }
+
+    /// <summary>边框内部的对话框内容，宿主用它做运行时的按钮更新。</summary>
+    public DialogContent DialogContent { get; }
 }

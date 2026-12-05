@@ -7,6 +7,7 @@ namespace OnePointUI.Avalonia.Styling.Controls.OnePointControls.Dialog;
 public partial class DialogHost : UserControl
 {
     private static DialogHost? _host;
+    private static DialogContent? _currentContent;
     private static readonly Queue<DialogInfo> _dialogQueue = new();
     private static bool _isShowingDialog;
 
@@ -39,9 +40,24 @@ public partial class DialogHost : UserControl
             {
                 _host.IsVisible = true;
                 _host.BackgroundGrid.Opacity = 0.8;
-                _host.DialogBox.Content = new DialogBorder(info);
+
+                var border = new DialogBorder(info);
+                _host.DialogBox.Content = border;
+                _currentContent = border.DialogContent;
             }
         });
+    }
+
+    /// <summary>
+    /// 替换当前对话框底部操作栏的按钮。用于同一实例跨状态的流程
+    /// （如进度态只给「取消」、结果态换成「关闭」），避免关掉再开一个对话框。
+    /// </summary>
+    public static void UpdateButtons(DialogInfo info)
+    {
+        if (_host == null)
+            return;
+
+        Dispatcher.UIThread.Invoke(() => _currentContent?.UpdateButtons(info));
     }
 
     public static async Task Close()
@@ -56,6 +72,7 @@ public partial class DialogHost : UserControl
             // 淡出动画
             _host.DialogBox.Content = null;
             _host.BackgroundGrid.Opacity = 0;
+            _currentContent = null;
             return true;
         });
 
