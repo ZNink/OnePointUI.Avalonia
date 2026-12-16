@@ -9,9 +9,12 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="Pulsar.Tests" />
+        <!-- 下面两条只在发布构建之外声明：InternalsVisibleTo 的参数会作为字符串写进
+             程序集元数据，再被原样带进发布镜像。发行版里出现 "Pulsar.Tests" 等于告诉读它的人
+             "这份镜像里有测试材料"。普通构建（含测试和实测窗口）不受影响。 -->
+        <InternalsVisibleTo Include="Pulsar.Tests" Condition="'$(_IsPublishing)' != 'true'" />
         <!-- 自适应控件实测窗口（tools/adaptive-window-test）需要读取 IsDynamicEffective 等内部状态。 -->
-        <InternalsVisibleTo Include="AdaptiveWindowTest" />
+        <InternalsVisibleTo Include="AdaptiveWindowTest" Condition="'$(_IsPublishing)' != 'true'" />
     </ItemGroup>
 
     <ItemGroup>
